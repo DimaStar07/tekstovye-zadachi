@@ -1,16 +1,26 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Текстовые задачи</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
-header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Текстовые задачи</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#0a0e1a;color:#e6ecf5}
+header{padding:26px 20px 12px;border-bottom:1px solid #232d45}h1{margin:0 0 6px;font-size:26px}.sub{color:#8b98b3;font-size:14px}
 main{max-width:900px;margin:0 auto;padding:18px}
-h2{font-size:20px;margin:24px 0 10px;color:#17697F}
-.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
-.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
-.n{font-size:13px;color:#5b6b73}
+h2{font-size:20px;margin:24px 0 10px;color:#60a5fa}
+.card{background:#141b2d;border:1px solid #232d45;border-radius:12px;padding:14px;margin-bottom:10px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#60a5fa;margin:4px 0}
+.n{font-size:13px;color:#8b98b3}
 .q{font-size:15px;margin-bottom:8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
-.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
-.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
-.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}</style></head>
+input{font:inherit;padding:8px 10px;border:1px solid #232d45;border-radius:10px;background:#141b2d}
+.fb{font-size:14px;margin-top:8px;display:none;background:#1a2338;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#34d399;font-weight:600}.bad{color:#a78bfa;font-weight:600}
+.score{font-size:14px;color:#8b98b3;margin:6px 0 12px}.score b{color:#e6ecf5}
+/* dark theme extras */
+h1{background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card{border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+button{transition:transform .12s ease,filter .12s ease}
+button:hover{transform:translateY(-1px);filter:brightness(1.15)}
+button:active{transform:translateY(0)}
+input,select{transition:border-color .12s ease,box-shadow .12s ease}
+input:focus,select:focus{outline:none;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.25)}
+</style></head>
 <body><header><h1>Текстовые задачи</h1><div class="sub">Движение, работа, смеси: уравнения и ответы с проверкой.</div></header>
 <main>
 <h2>Как решать</h2>
@@ -36,7 +46,7 @@ var done=0;
 var te=document.getElementById('tasks');
 T.forEach(function(t,i){
  var d=document.createElement('div');d.className='card';
- d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span style="color:#5b6b73;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
+ d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span style="color:#8b98b3;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
  var inp=d.querySelector('input'),fb=d.querySelector('.fb'),btns=d.querySelectorAll('button');
  btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.textContent='Введи число.';fb.classList.add('show');return;}
   if(Math.abs(v-t.a)<0.15){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;}
