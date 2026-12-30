@@ -1,0 +1,48 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Текстовые задачи</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:16px;color:#17697F;margin:4px 0}
+.n{font-size:13px;color:#5b6b73}
+.q{font-size:15px;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input{font:inherit;padding:8px 10px;border:1px solid #E4E0D6;border-radius:10px;background:#fff}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}</style></head>
+<body><header><h1>Текстовые задачи</h1><div class="sub">Движение, работа, смеси: уравнения и ответы с проверкой.</div></header>
+<main>
+<h2>Как решать</h2>
+<div class="card"><b>Движение:</b> s = vt. Встреча: s₁ + s₂ = S. Догон: s₁ − s₂ = S.<div class="n">Навстречу: скорости складываются, догоняющего — вычитаются.</div></div>
+<div class="card"><b>Работа:</b> A = Pt, вся работа = 1. Совместная работа: 1/t₁ + 1/t₂ = 1/t.<div class="n">Первый за t₁ часов, второй за t₂, вместе — за t.</div></div>
+<div class="card"><b>Смеси:</b> масса вещества = концентрация × масса раствора.<div class="n">Смешивание: c₁m₁ + c₂m₂ = c(m₁+m₂).</div></div>
+<h2>Задачи</h2>
+<div class="score">Решено: <b id="done">0</b> из 8</div>
+<div id="tasks"></div>
+</main>
+<script>
+var T=[
+ {q:'Два города в 300 км друг от друга. Навстречу выехали два автомобиля: 60 и 90 км/ч. Через сколько часов встроятся?',a:2,u:'ч',sol:'Скорость сближения 60+90=150 км/ч. 300/150 = 2 ч.'},
+ {q:'Первый автомобиль 60 км/ч, второй догоняет со скоростью 80 км/ч, отставание 40 км. Когда догонит?',a:2,u:'ч',sol:'Скорость сближения 80−60=20 км/ч. 40/20 = 2 ч.'},
+ {q:'Один мастер делает работу за 6 ч, другой за 3 ч. Вместе — за сколько?',a:2,u:'ч',sol:'1/6 + 1/3 = 1/2 → вместе за 2 ч.'},
+ {q:'Смешали 20% и 50% растворы по 100 г. Концентрация итога?',a:35,u:'%',sol:'(0,2·100 + 0,5·100)/200 = 70/200 = 35%.'},
+ {q:'Поехали навстречу: один 70 км/ч, второй 80 км/ч, расстояние 450 км. Время?',a:3,u:'ч',sol:'450/(70+80) = 450/150 = 3 ч.'},
+ {q:'Бассейн заполняется первой трубой за 4 ч, второй за 6 ч. Вместе — за сколько?',a:2.4,u:'ч',sol:'1/4 + 1/6 = 5/12 → 12/5 = 2,4 ч.'},
+ {q:'Сплав 40% меди и 10% меди по 100 г. Концентрация?',a:25,u:'%',sol:'(0,4·100 + 0,1·100)/200 = 50/200 = 25%.'},
+ {q:'Лодка 12 км/ч по течению, река 3 км/ч. Скорость против течения?',a:9,u:'км/ч',sol:'По течению 12+3=15, против 12−3=9 км/ч.'}
+];
+var done=0;
+var te=document.getElementById('tasks');
+T.forEach(function(t,i){
+ var d=document.createElement('div');d.className='card';
+ d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="row"><input placeholder="ответ" size="8"><span style="color:#5b6b73;font-size:14px">'+t.u+'</span><button>Проверить</button><button class="sol">Решение</button></div><div class="fb"></div>';
+ var inp=d.querySelector('input'),fb=d.querySelector('.fb'),btns=d.querySelectorAll('button');
+ btns[0].onclick=function(){var v=parseFloat(inp.value.replace(',','.'));if(isNaN(v)){fb.textContent='Введи число.';fb.classList.add('show');return;}
+  if(Math.abs(v-t.a)<0.15){fb.innerHTML='<span class="ok">Верно!</span> '+t.sol;done++;document.getElementById('done').textContent=done;}
+  else{fb.innerHTML='<span class="bad">Неверно.</span> Правильный ответ: '+t.a+' '+t.u+'. '+t.sol;}
+  fb.classList.add('show');};
+ btns[1].onclick=function(){fb.innerHTML='<b>Решение.</b> '+t.sol;fb.classList.add('show');};
+ te.appendChild(d);
+});
+</script></body></html>
